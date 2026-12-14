@@ -31,7 +31,7 @@ jobs:
 
       - name: Wait for passing checks and conflict-free merge
         if: ${{ contains(fromJSON('["version-update:semver-major","version-update:semver-minor","version-update:semver-patch"]'), steps.metadata.outputs.update-type) }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
